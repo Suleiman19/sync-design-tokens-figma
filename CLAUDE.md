@@ -52,4 +52,4 @@ raw JSON
 
 ### Current scope
 
-Only **color tokens** (hex values) are supported. Typography, spacing, and other token types are not implemented. `src/fetchJson.ts` is an unfinished stub and is unused.
+Only **color tokens** (hex values) are supported. Typography, spacing, and other token types are not implemented.
