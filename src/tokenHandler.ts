@@ -15,7 +15,7 @@ export function updateExistingStyles(tokens: Array<Token>) {
     let newTokens = tokens
 
     // For each token, check if a paint style exists
-    tokens.map(token => {
+    tokens.forEach((token) => {
         const style = paintStyles.find(style => style.name === token.name)
 
         console.log(`token: ${token.name}, style: ${style?.name} `)
@@ -36,6 +36,7 @@ export function updateExistingStyles(tokens: Array<Token>) {
             }
         }
     })
+
     return newTokens
 }
 
@@ -44,7 +45,7 @@ export function updateExistingStyles(tokens: Array<Token>) {
 * @param {Array<Token} token - list of 'new' tokens that don't exist as Figma styles yet
 */
 export function createPaintstyles(tokens: Array<Token>) {
-    tokens.map((token) => {
+    tokens.forEach((token) => {
         const style = figma.createPaintStyle()
         style.name = token.name
         const color = getRgbColor(token.value)
@@ -66,21 +67,21 @@ export function createPaintstyles(tokens: Array<Token>) {
      * @param {*} casing 
      * @returns {Array<Token>} formatted tokens list
      */
-export function formatTokens(data, casing: string) {
+export function formatTokens(data: Record<string, unknown>, casing: string): Array<Token> {
     const values = Object.values(data)
     const keys = Object.keys(data)
 
     // to store & return formatted tokens list
-    let colors: Array<Token> = []
-    for (var i = 0; i < keys.length; i++) {
-        var key = removeValue(keys[i])
+    const colors: Array<Token> = []
+    for (let i = 0; i < keys.length; i++) {
+        let key = removeValue(keys[i])
         // remove "color." prefix at the start
         key = key.substring(key.indexOf('.') + 1)
         // remove "," at end of string (weird)
         key = key.substring(0, key.length - 1)
 
         // name is now ready to be transformed to any variable naming convention
-        let formattedTokenName = formatVariableName(key, casing)
+        const formattedTokenName = formatVariableName(key, casing)
 
         colors.push({ name: formattedTokenName, value: String(values[i]) })
     }

@@ -5,7 +5,9 @@ export type Token = {
     value: string;
 }
 
+export type JsonObject = Record<string, unknown>
+
 export interface FetchJsonHandler extends EventHandler {
     name: 'FETCH_JSON';
-    handler: (casing: string, tokenData: Object) => void;
+    handler: (casing: string, tokenData: JsonObject) => void;
 }

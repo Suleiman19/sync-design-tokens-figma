@@ -6,59 +6,42 @@ import { convertHexColorToRgbColor, isValidHexColor } from '@create-figma-plugin
  * @param data json Object
  * @returns flattened Object
  */
-export function flattenJsonObject(data) {
-    var result = {}
-    function recurse(cur, prop) {
+export function flattenJsonObject(data: unknown): Record<string, unknown> {
+    const result: Record<string, unknown> = {}
+
+    function recurse(cur: unknown, prop: string): void {
         if (Object(cur) !== cur) {
             result[prop] = cur
         } else if (Array.isArray(cur)) {
-            for (var i = 0, l = cur.length; i < l; i++)
+            const l = cur.length
+            for (let i = 0; i < l; i++) {
                 recurse(cur[i], prop + "[" + i + "]")
-            if (l == 0)
-                result[prop] = []
-        } else {
-            var isEmpty = true;
-            for (var p in cur) {
-                isEmpty = false
-                recurse(cur[p], prop ? prop + "." + p : p)
             }
-            if (isEmpty && prop)
+            if (l === 0) {
+                result[prop] = []
+            }
+        } else {
+            let isEmpty = true;
+            for (const p in cur as Record<string, unknown>) {
+                isEmpty = false
+                recurse((cur as Record<string, unknown>)[p], prop ? prop + "." + p : p)
+            }
+            if (isEmpty && prop) {
                 result[prop] = {}
+            }
         }
     }
+
     recurse(data, '')
     return result
 }
 
 /**
- * Fallback method for older browsers that don't support String.replaceAll() method
- * 
- * @see https://stackoverflow.com/questions/1144783/how-to-replace-all-occurrences-of-a-string-in-javascript
- * 
- * @param string 
- * @returns 
- */
-function escapeRegExp(string) {
-    return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); // $& means the whole matched string
-}
-
-/**
- * Fallback method for older browsers that don't support String.replaceAll() method
- * @param str 
- * @param find 
- * @param replace 
- * @returns 
- */
-export function replaceAll(str, find, replace) {
-    return str.replace(new RegExp(escapeRegExp(find), 'g'), replace);
-}
-
-/**
  * Every token has ".value" appended. Removes that
- * @param {*} key - token name
- * @returns {String} Token name with "value" label removed
+ * @param key token name
+ * @returns token name with ".value" removed
  */
-export function removeValue(key) {
+export function removeValue(key: string): string {
     return String(key.split(".value"))
 }
 
@@ -87,7 +70,7 @@ export function getRgbColor(hexColor: string) {
  * @returns
  */
 export function isValidURL(str) {
-    var regexp = /^(?:(?:https?|ftp):\/\/)?(?:(?!(?:10|127)(?:\.\d{1,3}){3})(?!(?:169\.254|192\.168)(?:\.\d{1,3}){2})(?!172\.(?:1[6-9]|2\d|3[0-1])(?:\.\d{1,3}){2})(?:[1-9]\d?|1\d\d|2[01]\d|22[0-3])(?:\.(?:1?\d{1,2}|2[0-4]\d|25[0-5])){2}(?:\.(?:[1-9]\d?|1\d\d|2[0-4]\d|25[0-4]))|(?:(?:[a-z\u00a1-\uffff0-9]-*)*[a-z\u00a1-\uffff0-9]+)(?:\.(?:[a-z\u00a1-\uffff0-9]-*)*[a-z\u00a1-\uffff0-9]+)*(?:\.(?:[a-z\u00a1-\uffff]{2,})))(?::\d{2,5})?(?:\/\S*)?$/;
+    const regexp = /^(?:(?:https?|ftp):\/\/)?(?:(?!(?:10|127)(?:\.\d{1,3}){3})(?!(?:169\.254|192\.168)(?:\.\d{1,3}){2})(?!172\.(?:1[6-9]|2\d|3[0-1])(?:\.\d{1,3}){2})(?:[1-9]\d?|1\d\d|2[01]\d|22[0-3])(?:\.(?:1?\d{1,2}|2[0-4]\d|25[0-5])){2}(?:\.(?:[1-9]\d?|1\d\d|2[0-4]\d|25[0-4]))|(?:(?:[a-z\u00a1-\uffff0-9]-*)*[a-z\u00a1-\uffff0-9]+)(?:\.(?:[a-z\u00a1-\uffff0-9]-*)*[a-z\u00a1-\uffff0-9]+)*(?:\.(?:[a-z\u00a1-\uffff]{2,})))(?::\d{2,5})?(?:\/\S*)?$/;
     if (regexp.test(str)) {
         return true;
     } else {
