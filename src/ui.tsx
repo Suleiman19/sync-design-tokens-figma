@@ -57,8 +57,6 @@ function Plugin() {
             <Text><Bold>Tokens json file url</Bold> <span style={{ 'color': 'red' }}>*</span></Text>
             <VerticalSpace space='extraSmall' />
             <Textbox
-                required
-                variant="border"
                 placeholder='https://path/tokens.json'
                 value={url}
                 onInput={handleInput}
