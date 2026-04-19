@@ -1,8 +1,21 @@
 {
   "version": "1.0.0",
   "description": "Automatically create and update Figma Styles from a design tokens url.",
+  "keywords": [
+    "figma",
+    "plugin",
+    "styles",
+    "amazon style dictionary",
+    "design systems",
+    "import",
+    "json"
+  ],
   "author": "Suleiman Ali Shakir",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Suleiman19/sync-design-tokens-figma.git"
+  },
   "dependencies": {
     "@create-figma-plugin/ui": "^2.1.0",
     "@create-figma-plugin/utilities": "^2.1.0",
@@ -26,5 +39,6 @@
     "name": "sync-design-tokens",
     "main": "src/main.ts",
     "ui": "src/ui.tsx"
-  }
+  },
+  "homepage": "https://github.com/Suleiman19/sync-design-tokens-figma"
 }

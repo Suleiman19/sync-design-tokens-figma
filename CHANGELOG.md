@@ -6,5 +6,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2022-07-11
+- Changed `CHANGELOG.md` file location
+- Fixed plugin window height
+
 ## [1.0.0] - 2022-07-10
 - Initial commit & release

@@ -1,4 +1,4 @@
-import { render, Container, Text, VerticalSpace, Textbox, Button, RadioButtonsOption, RadioButtons, Bold } from '@create-figma-plugin/ui'
+import { render, Container, Text, VerticalSpace, Textbox, Button, RadioButtonsOption, RadioButtons, Bold, Divider } from '@create-figma-plugin/ui'
 import { emit, formatErrorMessage } from '@create-figma-plugin/utilities'
 import { h, JSX } from 'preact'
 import { useState } from 'preact/hooks'
@@ -72,8 +72,9 @@ function Plugin() {
                 options={options}
                 value={radioValue}
             />
-            <VerticalSpace space='large' />
-
+            <VerticalSpace space='extraLarge' />
+            <Divider />
+            <VerticalSpace space='medium' />
             <Button
                 fullWidth
                 disabled={disabled}

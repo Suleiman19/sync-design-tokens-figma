@@ -22,6 +22,6 @@ export default function () {
     createPaintstyles(newTokens)
   })
 
-  const options = { width: 240, height: 400 }
+  const options = { width: 240, height: 300 }
   showUI(options)
 }
